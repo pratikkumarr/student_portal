@@ -8,6 +8,7 @@ app.use(express.json());
 
 const DATA_FILE = 'students.json';
 
+
 // Helper function
 function readData() {
     if (!fs.existsSync(DATA_FILE)) return [];
@@ -19,6 +20,11 @@ function writeData(data) {
 }
 
 // Routes
+
+// Home Route
+app.get('/', (req, res) => {
+    res.send("Student Portal API is running 🚀");
+});
 
 // Get all students
 app.get('/students', (req, res) => {
